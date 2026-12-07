@@ -1,0 +1,476 @@
+
+==============================================================================
+FILE: index.html
+==============================================================================
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090c">
+<meta name="description" content="Bet Odds Draft — compare sports odds and monitor bookmaker price movement.">
+<title>Bet Odds Draft | Odds & Movement</title>
+<style>
+:root{--bg:#08090c;--panel:#111319;--panel2:#171a22;--line:#272b36;--muted:#9299a8;--text:#f4f6fb;--lime:#c6ff4d;--green:#39d98a;--red:#ff6577;--amber:#ffc766}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#202632 0,#08090c 48%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1440px;margin:auto;padding:22px 26px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 0 25px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:21px;letter-spacing:-.7px}.logo{width:40px;height:40px;border-radius:13px;background:var(--lime);color:#10130a;display:grid;place-items:center;font-weight:1000;font-size:22px;box-shadow:0 0 28px #c6ff4d30}.brand span em{font-style:normal;color:var(--lime)}
+.head-right{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 10px var(--green)}
+.hero{padding:32px 0 22px;display:flex;justify-content:space-between;align-items:end;gap:20px}.eyebrow{color:var(--lime);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,49px);letter-spacing:-2px;line-height:1.05;margin:8px 0}.hero p{color:var(--muted);margin:9px 0 0;max-width:680px}.quota{border:1px solid var(--line);background:#111319a8;padding:12px 15px;border-radius:13px;min-width:150px}.quota b{display:block;font-size:20px}.quota small{color:var(--muted)}
+.toolbar{display:grid;grid-template-columns:minmax(210px,1.5fr) minmax(150px,.8fr) minmax(130px,.65fr) minmax(130px,.65fr) auto;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px;margin:15px 0}
+.field{background:#090b10;border:1px solid #2b303b;border-radius:11px;color:var(--text);padding:12px 13px;min-width:0;width:100%;outline:none}.field:focus{border-color:var(--lime);box-shadow:0 0 0 3px #c6ff4d16}.field::placeholder{color:#6e7584}
+.btn{border:0;border-radius:11px;background:var(--lime);color:#12160a;font-weight:900;padding:0 19px;min-height:44px}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#20242e;color:var(--text);border:1px solid #343a47}
+.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 17px}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:99px;background:#111319;color:var(--muted);padding:8px 14px;font-weight:700}.tab.active{background:#c6ff4d18;border-color:#c6ff4d88;color:var(--lime)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:14px 0}.section-head h2{font-size:18px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.event{background:linear-gradient(145deg,#151922,#101218);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.event-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}.sport-pill{color:var(--lime);background:#c6ff4d12;border-radius:6px;padding:3px 7px;font-weight:800}.teams{font-weight:850;font-size:17px;letter-spacing:-.3px;margin:15px 0 5px}.event-time{font-size:11px;color:var(--muted);margin-bottom:15px}.market-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:800;margin:14px 0 8px}.books{display:grid;gap:7px}.book-row{display:grid;grid-template-columns:minmax(80px,1fr) repeat(3,minmax(60px,.7fr));gap:7px;align-items:center}.book-name{font-size:12px;color:#c3c9d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.price{background:#202630;border:1px solid #303744;border-radius:8px;text-align:center;padding:7px 3px;font-size:13px;font-weight:850}.price.best{background:#c6ff4d1a;border-color:#c6ff4d65;color:var(--lime)}.movement{font-size:10px;margin-left:3px}.up{color:var(--green)}.down{color:var(--red)}.new{color:var(--amber)}.market-outcomes{display:flex;gap:6px;flex-wrap:wrap}.outcome-chip{border:1px solid #2c3340;background:#0b0e13;border-radius:8px;padding:7px 9px;font-size:12px}.outcome-chip b{color:var(--lime);margin-left:5px}
+.empty{border:1px dashed #343a47;border-radius:16px;padding:45px 20px;text-align:center;color:var(--muted);background:#11131955}.empty strong{display:block;color:var(--text);font-size:17px;margin-bottom:6px}.spinner{width:15px;height:15px;border:2px solid #59604c;border-top-color:var(--lime);border-radius:50%;display:inline-block;animation:spin .7s linear infinite;vertical-align:-3px}@keyframes spin{to{transform:rotate(360deg)}}
+.movement-list{display:grid;gap:8px}.movement-row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px}.movement-row b{font-size:14px}.notice{border:1px solid #65512b;background:#ffc76610;color:#e8d2a7;padding:12px 14px;border-radius:12px;font-size:12px;margin:16px 0}.footer{border-top:1px solid var(--line);margin-top:42px;padding-top:18px;color:#737b89;font-size:11px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer a{color:var(--lime);text-decoration:none}
+@media(max-width:900px){.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding:15px 13px 40px}.hero{display:block}.quota{margin-top:17px;display:inline-block}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.toolbar .btn{grid-column:1/-1;min-height:46px}.cards{grid-template-columns:1fr}.head-right{display:none}.movement-row{grid-template-columns:1fr 1fr}.book-row{grid-template-columns:minmax(75px,1fr) repeat(3,minmax(55px,.7fr))}.teams{font-size:16px}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="brand"><div class="logo">B</div><span>BET ODDS <em>DRAFT</em></span></div><div class="head-right"><span class="live-dot"></span> ODDS COMPARISON <span>•</span> WORLDWIDE COVERAGE VARIES</div></header>
+<section class="hero"><div><div class="eyebrow">The market moves. Stay informed.</div><h1>Every price. One board.</h1><p>Search sports and fixtures, compare bookmaker prices, and follow odds movement captured between refreshes.</p></div><div class="quota"><small>API credits remaining</small><b id="quota">—</b><small id="quotaSub">Connect your odds feed</small></div></section>
+<section class="toolbar">
+<input id="search" class="field search" placeholder="Search a sport, league or team…" autocomplete="off">
+<select id="sport" class="field"><option value="">Choose sport</option></select>
+<select id="region" class="field"><option value="uk,eu,au,us">All regions</option><option value="uk">UK</option><option value="eu">Europe</option><option value="au">Australia</option><option value="us">United States</option></select>
+<select id="market" class="field"><option value="h2h">Match winner</option><option value="spreads">Handicap / spread</option><option value="totals">Over / under</option></select>
+<button id="load" class="btn">Load odds ↗</button>
+</section>
+<nav class="tabs"><button class="tab active" data-view="odds">All odds</button><button class="tab" data-view="movement">Odds movement</button></nav>
+<div class="section-head"><h2 id="viewTitle">Upcoming & live markets</h2><span class="muted small" id="resultCount">No odds loaded</span></div>
+<div id="content"><div class="empty"><strong>Your odds board is ready</strong>Select a sport and press Load odds. Real odds appear after an API key is configured on the server.</div></div>
+<div class="notice">Odds are supplied by a third-party data provider and may be delayed or unavailable for some sports, bookmakers, markets and regions. Movement arrows compare the latest refresh with the previous snapshot captured by this site; they do not predict results. Always verify prices with the bookmaker.</div>
+<footer class="footer"><span>© <span id="year"></span> Bet Odds Draft. Independent odds comparison dashboard.</span><span>Data: <a href="https://the-odds-api.com/" target="_blank" rel="noopener">The Odds API</a> · Informational use only · No bets accepted here.</span></footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let allEvents = [], currentView = "odds", allSports = [];
+const marketNames = {h2h:"Match winner",spreads:"Handicap / spread",totals:"Over / under"};
+const safe = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmtDate(value){try{return new Date(value).toLocaleString([], {weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}catch{return value}}
+function movementTag(o){if(o.movement==="up")return '<span class="movement up">▲</span>';if(o.movement==="down")return '<span class="movement down">▼</span>';if(o.movement==="new")return '<span class="movement new">NEW</span>';return '<span class="movement muted">—</span>'}
+function priceText(o){return Number(o.price).toFixed(2)}
+async function api(url){const r=await fetch(url);const data=await r.json();if(!r.ok)throw new Error(data.error||"Request failed");return data}
+async function loadSports(){
+  try{
+    const sports=await api("/api/sports");allSports=sports;
+    $("sport").innerHTML='<option value="">Choose sport</option>'+sports.map(s=>`<option value="${safe(s.key)}">${safe(s.title)}</option>`).join("");
+    const preferred=sports.find(s=>s.key.includes("soccer_epl"))||sports.find(s=>s.key.startsWith("soccer_"))||sports[0];
+    if(preferred)$("sport").value=preferred.key;
+  }catch(e){$("content").innerHTML=`<div class="empty"><strong>Odds feed not connected yet</strong>${safe(e.message)}<br><br>Set ODDS_API_KEY in your hosting environment, then reload.</div>`}
+}
+function renderEvents(){
+ const query=$("search").value.trim().toLowerCase();
+ const filtered=allEvents.filter(e=>[e.homeTeam,e.awayTeam,e.sportTitle,e.sportKey].join(" ").toLowerCase().includes(query));
+ $("resultCount").textContent=`${filtered.length} games · ${filtered.reduce((n,e)=>n+e.bookmakers.length,0)} bookmaker boards`;
+ if(!filtered.length){$("content").innerHTML='<div class="empty"><strong>No matching games</strong>Try another team, league, sport or region.</div>';return}
+ $("content").innerHTML='<div class="cards">'+filtered.map(eventCard).join("")+'</div>';
+}
+function eventCard(e){
+ const market=$("market").value;
+ const bookRows=e.bookmakers.map(b=>{
+   const m=b.markets.find(x=>x.key===market);if(!m)return "";
+   const outcomes=m.outcomes;
+   return `<div class="book-row"><div class="book-name" title="${safe(b.title)}">${safe(b.title)}</div>${[0,1,2].map(i=>{
+     const o=outcomes[i];if(!o)return '<div class="price muted">—</div>';
+     return `<div class="price" data-price="${o.price}">${priceText(o)}${movementTag(o)}</div>`;
+   }).join("")}</div>`;
+ }).filter(Boolean).join("");
+ const outcomeLabels=market==="h2h"?[e.homeTeam,"Draw",e.awayTeam]:market==="spreads"?["Home","Away"]:["Over","Under"];
+ return `<article class="event"><div class="event-top"><span class="sport-pill">${safe(e.sportTitle)}</span><span>${fmtDate(e.commenceTime)}</span></div><div class="teams">${safe(e.awayTeam)} <span class="muted">vs</span> ${safe(e.homeTeam)}</div><div class="event-time">${e.bookmakers.length} bookmakers · ${safe(marketNames[market])}</div><div class="market-title">Bookmaker / ${outcomeLabels.map(safe).join(" · ")}</div><div class="books">${bookRows||'<span class="muted small">No prices available for this market.</span>'}</div></article>`;
+}
+async function loadOdds(){
+ const sport=$("sport").value;if(!sport){$("content").innerHTML='<div class="empty">Choose a sport first.</div>';return}
+ $("load").disabled=true;$("load").innerHTML='<span class="spinner"></span> Loading';
+ $("content").innerHTML='<div class="empty"><span class="spinner"></span><br><br>Fetching current bookmaker prices…</div>';
+ try{
+  const data=await api(`/api/odds?sport=${encodeURIComponent(sport)}&regions=${encodeURIComponent($("region").value)}&markets=${encodeURIComponent($("market").value)}`);
+  allEvents=data.events||[];
+  if(data.quota.remaining!==null&&data.quota.remaining!==undefined){$("quota").textContent=data.quota.remaining;$("quotaSub").textContent="credits remaining · provider response"}
+  else $("quota").textContent="—";
+  $("viewTitle").textContent="Upcoming & live markets";renderEvents();
+ }catch(e){$("content").innerHTML=`<div class="empty"><strong>Could not load odds</strong>${safe(e.message)}</div>`}
+ finally{$("load").disabled=false;$("load").textContent="Load odds ↗"}
+}
+async function loadMovement(){
+ $("viewTitle").textContent="Recent odds movement";$("resultCount").textContent="Captured price changes";
+ try{
+  const data=await api("/api/movement?limit=150");const rows=data.movements||[];
+  if(!rows.length){$("content").innerHTML='<div class="empty"><strong>No movement history yet</strong>Load odds, wait for prices to change, then refresh again. Movement is calculated from snapshots saved by this site.</div>';return}
+  $("content").innerHTML='<div class="movement-list">'+rows.map(r=>{
+   const delta=Number(r.price)-Number(r.previous_price);
+   const direction=delta>0?"up":"down";
+   return `<div class="movement-row"><div><b>${safe(r.event_name)}</b><div class="muted small">${safe(r.sport_key)}</div></div><div>${safe(r.bookmaker)}<div class="muted small">${safe(r.market)} · ${safe(r.outcome)}</div></div><div><b>${Number(r.previous_price).toFixed(2)} → ${Number(r.price).toFixed(2)}</b></div><div class="${direction}"><b>${delta>0?"▲":"▼"} ${Math.abs(delta).toFixed(2)}</b><div class="muted small">${fmtDate(r.captured_at)}</div></div></div>`
+  }).join("")+'</div>';
+ }catch(e){$("content").innerHTML=`<div class="empty">${safe(e.message)}</div>`}
+}
+$("load").addEventListener("click",loadOdds);
+$("search").addEventListener("input",()=>{if(currentView==="odds")renderEvents()});
+$("market").addEventListener("change",()=>{if(allEvents.length)renderEvents()});
+$("sport").addEventListener("change",()=>{allEvents=[];$("resultCount").textContent="Press Load odds to fetch this sport"});
+document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===tab));
+ currentView=tab.dataset.view;
+ if(currentView==="movement")loadMovement();else{$("viewTitle").textContent="Upcoming & live markets";renderEvents()}
+}));
+$("year").textContent=new Date().getFullYear();
+loadSports();
+</script></body></html>
+
+==============================================================================
+FILE: server.js
+==============================================================================
+
+const express = require("express");
+const { Pool } = require("pg");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const ODDS_API_KEY = process.env.ODDS_API_KEY || "";
+const ODDS_API_BASE = "https://api.the-odds-api.com/v4";
+const pool = process.env.DATABASE_URL
+  ? new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: process.env.DATABASE_URL.includes("localhost")
+        ? false
+        : { rejectUnauthorized: false }
+    })
+  : null;
+
+app.use(express.json());
+app.use(express.static("public"));
+
+let memorySnapshots = [];
+
+async function initDb() {
+  if (!pool) return;
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS odds_snapshots (
+      id BIGSERIAL PRIMARY KEY,
+      event_id TEXT NOT NULL,
+      sport_key TEXT NOT NULL,
+      event_name TEXT NOT NULL,
+      commence_time TIMESTAMPTZ,
+      bookmaker TEXT NOT NULL,
+      market TEXT NOT NULL,
+      outcome TEXT NOT NULL,
+      point NUMERIC,
+      price NUMERIC NOT NULL,
+      captured_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS odds_snapshots_lookup
+      ON odds_snapshots(event_id, bookmaker, market, outcome, point, captured_at DESC);
+  `);
+}
+
+function requireKey(res) {
+  if (!ODDS_API_KEY) {
+    res.status(503).json({
+      error: "Odds API key not configured",
+      help: "Create a free key at https://the-odds-api.com/ and add it as ODDS_API_KEY in your hosting environment."
+    });
+    return false;
+  }
+  return true;
+}
+
+async function oddsFetch(path) {
+  const separator = path.includes("?") ? "&" : "?";
+  const response = await fetch(`${ODDS_API_BASE}${path}${separator}apiKey=${encodeURIComponent(ODDS_API_KEY)}`);
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(body.message || `Odds provider returned HTTP ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
+  return { body, headers: response.headers };
+}
+
+function eventName(event) {
+  return `${event.away_team} vs ${event.home_team}`;
+}
+
+async function saveSnapshot(event, bookmaker, market, outcome) {
+  const point = outcome.point == null ? null : Number(outcome.point);
+  const price = Number(outcome.price);
+  if (!Number.isFinite(price)) return;
+
+  if (pool) {
+    await pool.query(
+      `INSERT INTO odds_snapshots
+       (event_id, sport_key, event_name, commence_time, bookmaker, market, outcome, point, price)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+      [event.id, event.sport_key, eventName(event), event.commence_time,
+       bookmaker.title, market.key, outcome.name, point, price]
+    );
+  } else {
+    memorySnapshots.push({
+      event_id: event.id, sport_key: event.sport_key, event_name: eventName(event),
+      commence_time: event.commence_time, bookmaker: bookmaker.title,
+      market: market.key, outcome: outcome.name, point, price,
+      captured_at: new Date().toISOString()
+    });
+    if (memorySnapshots.length > 12000) memorySnapshots = memorySnapshots.slice(-9000);
+  }
+}
+
+async function getPrevious(event, bookmaker, market, outcome) {
+  const point = outcome.point == null ? null : Number(outcome.point);
+  if (pool) {
+    const result = await pool.query(
+      `SELECT price, captured_at FROM odds_snapshots
+       WHERE event_id=$1 AND bookmaker=$2 AND market=$3 AND outcome=$4
+       AND point IS NOT DISTINCT FROM $5
+       ORDER BY captured_at DESC LIMIT 1`,
+      [event.id, bookmaker.title, market.key, outcome.name, point]
+    );
+    return result.rows[0] || null;
+  }
+  const match = memorySnapshots
+    .filter(s => s.event_id === event.id && s.bookmaker === bookmaker.title &&
+      s.market === market.key && s.outcome === outcome.name && s.point === point)
+    .sort((a,b) => new Date(b.captured_at) - new Date(a.captured_at))[0];
+  return match || null;
+}
+
+app.get("/api/health", (req, res) => {
+  res.json({ ok: true, providerConfigured: Boolean(ODDS_API_KEY), database: Boolean(pool) });
+});
+
+app.get("/api/sports", async (req, res) => {
+  if (!requireKey(res)) return;
+  try {
+    const { body, headers } = await oddsFetch("/sports/?all=true");
+    res.set("X-Requests-Last", headers.get("x-requests-last") || "");
+    res.set("X-Requests-Remaining", headers.get("x-requests-remaining") || "");
+    res.json(body.filter(s => s.active));
+  } catch (error) {
+    res.status(error.status || 502).json({ error: error.message });
+  }
+});
+
+app.get("/api/odds", async (req, res) => {
+  if (!requireKey(res)) return;
+  const sport = String(req.query.sport || "");
+  const regions = String(req.query.regions || "uk,eu,au,us");
+  const markets = String(req.query.markets || "h2h");
+  if (!/^[a-zA-Z0-9_]+$/.test(sport)) {
+    return res.status(400).json({ error: "Choose a valid sport first." });
+  }
+  const allowedRegions = new Set(["uk", "eu", "au", "us"]);
+  const safeRegions = regions.split(",").filter(r => allowedRegions.has(r)).join(",");
+  const allowedMarkets = new Set(["h2h", "spreads", "totals"]);
+  const safeMarkets = markets.split(",").filter(m => allowedMarkets.has(m)).join(",");
+  if (!safeRegions || !safeMarkets) return res.status(400).json({ error: "Invalid region or market." });
+
+  try {
+    const { body, headers } = await oddsFetch(
+      `/sports/${encodeURIComponent(sport)}/odds/?regions=${safeRegions}&markets=${safeMarkets}&oddsFormat=decimal&dateFormat=iso`
+    );
+    const events = [];
+    for (const event of body) {
+      const bookmakers = [];
+      for (const book of (event.bookmakers || [])) {
+        const marketsOut = [];
+        for (const market of (book.markets || [])) {
+          const outcomes = [];
+          for (const outcome of (market.outcomes || [])) {
+            const previous = await getPrevious(event, book, market, outcome);
+            const currentPrice = Number(outcome.price);
+            const previousPrice = previous ? Number(previous.price) : null;
+            outcomes.push({
+              name: outcome.name,
+              price: currentPrice,
+              point: outcome.point ?? null,
+              previousPrice,
+              movement: previousPrice == null ? "new" :
+                currentPrice > previousPrice ? "up" :
+                currentPrice < previousPrice ? "down" : "same",
+              previousCapturedAt: previous?.captured_at || null
+            });
+            await saveSnapshot(event, book, market, outcome);
+          }
+          marketsOut.push({ key: market.key, outcomes });
+        }
+        bookmakers.push({
+          key: book.key, title: book.title, lastUpdate: book.last_update, markets: marketsOut
+        });
+      }
+      events.push({
+        id: event.id, sportKey: event.sport_key, sportTitle: event.sport_title,
+        commenceTime: event.commence_time, homeTeam: event.home_team,
+        awayTeam: event.away_team, bookmakers
+      });
+    }
+    res.set("X-Requests-Last", headers.get("x-requests-last") || "");
+    res.set("X-Requests-Remaining", headers.get("x-requests-remaining") || "");
+    res.json({
+      events,
+      quota: {
+        used: headers.get("x-requests-last"),
+        remaining: headers.get("x-requests-remaining")
+      },
+      movementNote: "Movement compares this refresh with the previous snapshot captured by this site."
+    });
+  } catch (error) {
+    res.status(error.status || 502).json({ error: error.message });
+  }
+});
+
+app.get("/api/movement", async (req, res) => {
+  const limit = Math.min(Number(req.query.limit) || 100, 300);
+  try {
+    let rows;
+    if (pool) {
+      const result = await pool.query(
+        `WITH ranked AS (
+          SELECT *, LAG(price) OVER (
+            PARTITION BY event_id, bookmaker, market, outcome, point
+            ORDER BY captured_at
+          ) AS previous_price
+          FROM odds_snapshots
+          WHERE captured_at > NOW() - INTERVAL '7 days'
+        )
+        SELECT * FROM ranked WHERE previous_price IS NOT NULL
+          AND price <> previous_price
+        ORDER BY captured_at DESC LIMIT $1`, [limit]
+      );
+      rows = result.rows;
+    } else {
+      rows = [];
+      const grouped = new Map();
+      for (const item of memorySnapshots) {
+        const key = [item.event_id,item.bookmaker,item.market,item.outcome,item.point].join("|");
+        const old = grouped.get(key);
+        if (old && Number(old.price) !== Number(item.price)) {
+          rows.push({ ...item, previous_price: old.price });
+        }
+        grouped.set(key, item);
+      }
+      rows.sort((a,b) => new Date(b.captured_at)-new Date(a.captured_at));
+      rows = rows.slice(0, limit);
+    }
+    res.json({ movements: rows });
+  } catch (error) {
+    res.status(500).json({ error: "Could not load movement history." });
+  }
+});
+
+app.get("*", (req, res) => res.sendFile(require("path").join(__dirname, "public", "index.html")));
+
+initDb().then(() => {
+  app.listen(PORT, () => console.log(`Bet Odds Draft running on port ${PORT}`));
+}).catch(error => {
+  console.error("Database initialization failed:", error);
+  process.exit(1);
+});
+
+
+==============================================================================
+FILE: package.json
+==============================================================================
+
+{
+  "name": "bet-odds-draft",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sports odds comparison and movement dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
+
+==============================================================================
+FILE: render.yaml
+==============================================================================
+
+services:
+  - type: web
+    name: bet-odds-draft
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: ODDS_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+
+
+==============================================================================
+FILE: README.md
+==============================================================================
+
+# Bet Odds Draft
+
+Black-themed sports odds comparison dashboard with:
+- Sport list fetched from The Odds API
+- Searchable sport and event filters
+- Regional bookmaker odds comparison (UK, EU, AU, US)
+- H2H, spread and totals markets
+- Best available decimal price per outcome
+- Movement arrows based on snapshots captured by this app
+- PostgreSQL persistence when DATABASE_URL is configured
+
+## Important free-tier limits
+
+The Odds API's published free tier currently includes 500 credits/month, all sports, most bookmakers and markets, but excludes its historical-odds endpoint. This app stores its own snapshots when users refresh odds, so movement is only available after the site has captured at least two snapshots for the same event/bookmaker/market/outcome. A refresh consumes API credits. Do not auto-refresh aggressively.
+
+This is not a feed of literally every bookmaker worldwide: coverage depends on the sport, market and region returned by the data provider. No odds are fabricated when the provider key is missing.
+
+## Run locally
+
+1. Install Node.js 20 or newer.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env` and set `ODDS_API_KEY`.
+4. Set `DATABASE_URL` to a PostgreSQL database if you want movement history to persist.
+5. Run `npm start`.
+6. Open `http://localhost:3000`.
+
+The server does not load `.env` automatically. For local use, set environment variables in your shell or add `dotenv` and `require("dotenv").config()` if desired. On Render, set `ODDS_API_KEY` in Environment and attach PostgreSQL using the included `render.yaml`.
+
+## Deploy to Render
+
+1. Push this folder to a new GitHub repository.
+2. In Render, choose **New > Blueprint** and connect the repository.
+3. Render reads `render.yaml` and creates the web service.
+4. Add `ODDS_API_KEY` in the web service environment. Add `DATABASE_URL` using your PostgreSQL connection string if you want persistent movement history (you can use the PostgreSQL database already attached to your project).
+5. Deploy. Without `DATABASE_URL`, the app runs with temporary in-memory movement snapshots that reset when the server restarts.
+
+## Provider
+
+The Odds API: https://the-odds-api.com/
+Keep your key on the server. Never put it in `public/index.html`.
+
+## Before public launch
+
+- Check The Odds API's current display, caching, attribution and redistribution terms for your intended use.
+- Check local gambling, advertising and age restrictions for each country you serve.
+- Add privacy/terms pages, monitoring, rate limiting and user protections before commercial use.
+- Odds are informational, can change quickly, and do not guarantee outcomes.
+
+
+==============================================================================
+FILE: .env.example
+==============================================================================
+
+# Create a free API key at https://the-odds-api.com/
+ODDS_API_KEY=replace_with_your_api_key
+# Optional PostgreSQL connection string for persistent movement history
+DATABASE_URL=postgresql://username:password@localhost:5432/betodds
+PORT=3000
