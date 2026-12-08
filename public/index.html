@@ -1,144 +1,30 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08090c">
-<meta name="description" content="Super BET Predictions — compare sports odds and monitor bookmaker price movement.">
-<title>Super BET Predictions | Odds & Movement</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#08090c"><title>Super Bet Predictions</title>
 <style>
-:root{--bg:#08090c;--panel:#111319;--panel2:#171a22;--line:#272b36;--muted:#9299a8;--text:#f4f6fb;--lime:#c6ff4d;--green:#39d98a;--red:#ff6577;--amber:#ffc766}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#202632 0,#08090c 48%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
-button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1440px;margin:auto;padding:22px 26px 60px}
-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 0 25px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:13px;font-weight:900;letter-spacing:-.7px}.logo{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:linear-gradient(145deg,#d8ff75,#9bd52e);display:grid;place-items:center;box-shadow:0 0 28px #c6ff4d30,inset 0 1px 0 #ffffff80}.logo svg{width:42px;height:42px;display:block}.brand-name{display:flex;flex-direction:column;line-height:.94}.brand-name strong{font-family:"Bebas Neue",Impact,sans-serif;font-size:31px;letter-spacing:1.1px;color:#fff;font-weight:400}.brand-name em{font-family:Inter,sans-serif;font-style:normal;font-size:10px;font-weight:800;letter-spacing:3px;color:var(--lime);margin-top:7px}
-.head-right{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 10px var(--green)}
-.hero{padding:32px 0 22px;display:flex;justify-content:space-between;align-items:end;gap:20px}.eyebrow{color:var(--lime);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,49px);letter-spacing:-2px;line-height:1.05;margin:8px 0}.hero p{color:var(--muted);margin:9px 0 0;max-width:680px}.quota{border:1px solid var(--line);background:#111319a8;padding:12px 15px;border-radius:13px;min-width:150px}.quota b{display:block;font-size:20px}.quota small{color:var(--muted)}
-.toolbar{display:grid;grid-template-columns:minmax(210px,1.5fr) minmax(150px,.8fr) minmax(130px,.65fr) minmax(130px,.65fr) auto;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px;margin:15px 0}
-.field{background:#090b10;border:1px solid #2b303b;border-radius:11px;color:var(--text);padding:12px 13px;min-width:0;width:100%;outline:none}.field:focus{border-color:var(--lime);box-shadow:0 0 0 3px #c6ff4d16}.field::placeholder{color:#6e7584}
-.btn{border:0;border-radius:11px;background:var(--lime);color:#12160a;font-weight:900;padding:0 19px;min-height:44px}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#20242e;color:var(--text);border:1px solid #343a47}
-.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 17px}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:99px;background:#111319;color:var(--muted);padding:8px 14px;font-weight:700}.tab.active{background:#c6ff4d18;border-color:#c6ff4d88;color:var(--lime)}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:14px 0}.section-head h2{font-size:18px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.event{background:linear-gradient(145deg,#151922,#101218);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.event-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}.sport-pill{color:var(--lime);background:#c6ff4d12;border-radius:6px;padding:3px 7px;font-weight:800}.teams{font-weight:850;font-size:17px;letter-spacing:-.3px;margin:15px 0 5px}.event-time{font-size:11px;color:var(--muted);margin-bottom:15px}.market-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:800;margin:14px 0 8px}.books{display:grid;gap:7px}.book-row{display:grid;grid-template-columns:minmax(80px,1fr) repeat(3,minmax(60px,.7fr));gap:7px;align-items:center}.book-name{font-size:12px;color:#c3c9d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.price{background:#202630;border:1px solid #303744;border-radius:8px;text-align:center;padding:7px 3px;font-size:13px;font-weight:850}.price.best{background:#c6ff4d1a;border-color:#c6ff4d65;color:var(--lime)}.movement{font-size:10px;margin-left:3px}.up{color:var(--green)}.down{color:var(--red)}.new{color:var(--amber)}.market-outcomes{display:flex;gap:6px;flex-wrap:wrap}.outcome-chip{border:1px solid #2c3340;background:#0b0e13;border-radius:8px;padding:7px 9px;font-size:12px}.outcome-chip b{color:var(--lime);margin-left:5px}
-.empty{border:1px dashed #343a47;border-radius:16px;padding:45px 20px;text-align:center;color:var(--muted);background:#11131955}.empty strong{display:block;color:var(--text);font-size:17px;margin-bottom:6px}.spinner{width:15px;height:15px;border:2px solid #59604c;border-top-color:var(--lime);border-radius:50%;display:inline-block;animation:spin .7s linear infinite;vertical-align:-3px}@keyframes spin{to{transform:rotate(360deg)}}
-.movement-list{display:grid;gap:8px}.movement-row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px}.movement-row b{font-size:14px}.notice{border:1px solid #65512b;background:#ffc76610;color:#e8d2a7;padding:12px 14px;border-radius:12px;font-size:12px;margin:16px 0}
-.footer{border-top:1px solid var(--line);margin-top:42px;padding:24px 10px 8px;color:#737b89;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}.footer-mark{font-family:"Bebas Neue",Impact,sans-serif;color:#e9edf4;font-size:20px;letter-spacing:2px}.footer-tag{color:#8d95a4;letter-spacing:1.5px;text-transform:uppercase;font-size:9px}.footer a{color:var(--lime);text-decoration:none}
-@media(max-width:900px){.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.wrap{padding:15px 13px 40px}.hero{display:block}.quota{margin-top:17px;display:inline-block}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.toolbar .btn{grid-column:1/-1;min-height:46px}.cards{grid-template-columns:1fr}.head-right{display:none}.movement-row{grid-template-columns:1fr 1fr}.book-row{grid-template-columns:minmax(75px,1fr) repeat(3,minmax(55px,.7fr))}.teams{font-size:16px}.brand-name strong{font-size:28px}}
-</style>
-</head>
-<body><div class="wrap">
-<header>
-  <div class="brand">
-    <div class="logo" aria-label="Baseball and bat logo">
-      <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
-        <g transform="rotate(-38 32 32)">
-          <rect x="27" y="4" width="10" height="56" rx="5" fill="#202719"/>
-          <rect x="27" y="4" width="10" height="12" rx="4" fill="#52633a"/>
-          <path d="M27 48h10" stroke="#d8e8b8" stroke-width="1.5" opacity=".7"/>
-        </g>
-        <circle cx="32" cy="28" r="15" fill="#f7f8f2" stroke="#202719" stroke-width="2.4"/>
-        <path d="M23 17c5 5 5 17 0 22M41 17c-5 5-5 17 0 22" fill="none" stroke="#d94d4d" stroke-width="2" stroke-linecap="round"/>
-        <path d="M20 22l3 2m-2 4 3 2m-2 4 3 2m17-14-3 2m2 4-3 2m2 4-3 2" stroke="#d94d4d" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div class="brand-name"><strong>SUPER BET</strong><em>PREDICTIONS</em></div>
-  </div>
-  <div class="head-right"><span class="live-dot"></span> ODDS COMPARISON <span>•</span> WORLDWIDE COVERAGE VARIES</div>
-</header>
-<section class="hero"><div><div class="eyebrow">The market moves. Stay informed.</div><h1>Every price. One board.</h1><p>Search sports and fixtures, compare bookmaker prices, and follow odds movement captured between refreshes.</p></div><div class="quota"><small>API credits remaining</small><b id="quota">—</b><small id="quotaSub">Connect your odds feed</small></div></section>
-<section class="toolbar">
-<input id="search" class="field search" placeholder="Search a sport, league or team…" autocomplete="off">
-<select id="sport" class="field"><option value="">Choose sport</option></select>
-<select id="region" class="field"><option value="uk,eu,au,us">All regions</option><option value="uk">UK</option><option value="eu">Europe</option><option value="au">Australia</option><option value="us">United States</option></select>
-<select id="market" class="field"><option value="h2h">Match winner</option><option value="spreads">Handicap / spread</option><option value="totals">Over / under</option></select>
-<button id="load" class="btn">Load odds ↗</button>
-</section>
-<nav class="tabs"><button class="tab active" data-view="odds">All odds</button><button class="tab" data-view="movement">Odds movement</button></nav>
-<div class="section-head"><h2 id="viewTitle">Upcoming & live markets</h2><span class="muted small" id="resultCount">No odds loaded</span></div>
-<div id="content"><div class="empty"><strong>Your odds board is ready</strong>Select a sport and press Load odds. Real odds appear after an API key is configured on the server.</div></div>
-<div class="notice">Odds are supplied by a third-party data provider and may be delayed or unavailable for some sports, bookmakers, markets and regions. Movement arrows compare the latest refresh with the previous snapshot captured by this site; they do not predict results. Always verify prices with the bookmaker.</div>
-<footer class="footer">
-  <div class="footer-mark">SUPER BET PREDICTIONS</div>
-  <div class="footer-tag">Sports Odds • Market Comparison • Match Insights</div>
-  <div>© <span id="year"></span> Super BET Predictions. Independent sports information platform.</div>
-  <div>Data: <a href="https://the-odds-api.com/" target="_blank" rel="noopener">The Odds API</a> · Informational use only · No bets accepted here.</div>
-</footer>
-</div>
+:root{--bg:#08090c;--panel:#111319;--line:#292e39;--muted:#9299a8;--text:#f4f6fb;--lime:#c6ff4d;--green:#39d98a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#202632,#08090c 50%);color:var(--text);font:15px/1.5 system-ui,Arial}.wrap{max-width:1400px;margin:auto;padding:20px 24px 28px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 20px}.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:950}.logo{width:46px;height:46px;border-radius:14px;background:var(--lime);color:#10130a;display:grid;place-items:center;font-size:26px}.brand em{font-style:normal;color:var(--lime)}.muted{color:var(--muted)}.hero{padding:28px 0 18px}.eyebrow{color:var(--lime);font-size:11px;letter-spacing:2px;font-weight:900;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-2px;margin:7px 0}.hero p{color:var(--muted);margin:0}.nav{display:flex;gap:9px;flex-wrap:wrap;padding:12px 0 18px;border-bottom:1px solid var(--line)}button,select,input{font:inherit}.nav button,.btn{border:1px solid var(--line);border-radius:11px;padding:11px 16px;background:#171a22;color:var(--text);font-weight:800}.nav button.active,.btn{background:var(--lime);color:#11160a;border-color:var(--lime)}.toolbar{display:grid;grid-template-columns:1.5fr .8fr .7fr .7fr auto;gap:9px;margin:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px}.field{width:100%;min-width:0;background:#090b10;color:var(--text);border:1px solid #343a47;border-radius:10px;padding:12px;outline:none}.field:focus{border-color:var(--lime)}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 12px}.head h2{margin:0;font-size:19px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#171b24,#101218);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.pill{color:var(--lime);background:#c6ff4d18;padding:3px 7px;border-radius:6px;font-weight:800}.teams{font-size:17px;font-weight:900;margin:14px 0 4px}.small{font-size:12px}.bookrow{display:grid;grid-template-columns:1fr repeat(3,.7fr);gap:6px;margin-top:7px;align-items:center}.price,.prob{background:#202630;border:1px solid #303744;border-radius:8px;padding:7px 4px;text-align:center;font-weight:800;font-size:13px}.prob{padding:10px 3px}.prob b{display:block;color:var(--lime);font-size:19px}.prob span{font-size:11px;color:#bdc5d1}.gridprob{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}.tag{display:inline-block;border:1px solid #3b4553;border-radius:99px;padding:4px 8px;font-size:10px;color:#c2cad6}.empty{border:1px dashed #343a47;border-radius:15px;padding:38px 18px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:5px}.providergrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.provider{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}.provider h3{margin:0 0 5px}.provider p{font-size:12px;color:var(--muted)}a{color:var(--lime);text-decoration:none;font-size:12px;font-weight:800}.notice{border:1px solid #65512b;background:#ffc76610;color:#e8d2a7;border-radius:11px;padding:12px;margin:20px 0;font-size:12px}.footer{border-top:1px solid var(--line);text-align:center;padding:19px 0 4px;color:var(--muted);font-size:11px}.footer b{display:block;color:var(--lime);font-size:14px;margin-bottom:4px}
+@media(max-width:900px){.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.cards,.providergrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.wrap{padding:14px}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search,.toolbar button{grid-column:1/-1}.cards,.providergrid{grid-template-columns:1fr}.head-right{display:none}}
+</style></head><body><main class="wrap">
+<header><div class="brand"><div class="logo">⚾</div><span>SUPER BET <em>PREDICTIONS</em></span></div><div class="muted small head-right">● SPORTS DATA & MARKET ANALYSIS</div></header>
+<section class="hero"><div class="eyebrow">The market moves. Stay informed.</div><h1 id="heroTitle">Every price. One board.</h1><p id="heroText">Compare bookmaker prices and explore match probability analysis.</p></section>
+<nav class="nav"><button class="active" data-page="odds">Odds comparison</button><button data-page="predictions">Predictions Hub ↗</button></nav>
+<section id="oddsPage"><div class="toolbar"><input id="search" class="field search" placeholder="Search sport, league or team"><select id="sport" class="field"><option value="">Choose sport</option></select><select id="region" class="field"><option value="uk,eu,au,us">All regions</option><option value="uk">UK</option><option value="eu">Europe</option><option value="au">Australia</option><option value="us">USA</option></select><select id="market" class="field"><option value="h2h">Match winner</option><option value="spreads">Handicap</option><option value="totals">Over / under</option></select><button id="load" class="btn">Load odds ↗</button></div><div class="head"><h2>Upcoming & live markets</h2><span id="count" class="muted small">No odds loaded</span></div><div id="oddsContent" class="empty"><b>Your odds board is ready</b>Choose a sport and load current bookmaker prices.</div></section>
+<section id="predPage" hidden><div class="head"><div><h2>Predictions Hub</h2><span class="muted small">Market-implied probability analysis</span></div><span class="tag">8 SPORTS</span></div><div class="toolbar"><input id="psearch" class="field search" placeholder="Search team, match or league"><select id="psport" class="field"><option value="">Choose sport</option></select><select id="pregion" class="field"><option value="uk,eu,au,us">All regions</option><option value="uk">UK</option><option value="eu">Europe</option><option value="au">Australia</option><option value="us">USA</option></select><select id="pmarket" class="field"><option value="h2h">Match winner</option><option value="totals">Over / under</option></select><button id="analyse" class="btn">Analyse matches ↗</button></div><div class="head"><h2>Match analysis</h2><span id="pcount" class="muted small">Choose a sport</span></div><div id="predContent" class="empty"><b>Welcome to Predictions Hub</b>Choose a sport to analyse available fixtures and bookmaker probabilities.</div><div class="head"><h2>External prediction platforms</h2><span class="muted small">Opens provider websites</span></div><div class="providergrid"><article class="provider"><h3>Forebet</h3><p>Football statistical predictions and match probabilities.</p><a href="https://www.forebet.com/" target="_blank" rel="noopener">Visit Forebet ↗</a></article><article class="provider"><h3>predictZ</h3><p>Football previews and prediction listings.</p><a href="https://www.predictz.com/" target="_blank" rel="noopener">Visit predictZ ↗</a></article><article class="provider"><h3>SportyTrader</h3><p>Sports previews, tips and analysis for selected competitions.</p><a href="https://www.sportytrader.com/" target="_blank" rel="noopener">Visit SportyTrader ↗</a></article></div><p class="muted small">These are independent external sites. Their predictions are not imported into this dashboard.</p></section>
+<div class="notice">Probabilities are calculated from available bookmaker odds, normalized across outcomes. They are market estimates, not independently verified tips or guaranteed results. External provider links open separately. Verify all information before making decisions and bet responsibly.</div>
+<footer class="footer"><b>©2026 product of Pius Tech</b>SUPER BET PREDICTIONS · Informational sports dashboard · No bets accepted here.</footer>
+</main>
 <script>
-const $ = id => document.getElementById(id);
-let allEvents = [], currentView = "odds", allSports = [];
-const marketNames = {h2h:"Match winner",spreads:"Handicap / spread",totals:"Over / under"};
-const safe = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function fmtDate(value){try{return new Date(value).toLocaleString([], {weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}catch{return value}}
-function movementTag(o){if(o.movement==="up")return '<span class="movement up">▲</span>';if(o.movement==="down")return '<span class="movement down">▼</span>';if(o.movement==="new")return '<span class="movement new">NEW</span>';return '<span class="movement muted">—</span>'}
-function priceText(o){return Number(o.price).toFixed(2)}
-async function api(url){const r=await fetch(url);const data=await r.json();if(!r.ok)throw new Error(data.error||"Request failed");return data}
-async function loadSports(){
-  try{
-    const sports=await api("/api/sports");allSports=sports;
-    $("sport").innerHTML='<option value="">Choose sport</option>'+sports.map(s=>`<option value="${safe(s.key)}">${safe(s.title)}</option>`).join("");
-    const preferred=sports.find(s=>s.key.includes("soccer_epl"))||sports.find(s=>s.key.startsWith("soccer_"))||sports[0];
-    if(preferred)$("sport").value=preferred.key;
-  }catch(e){$("content").innerHTML=`<div class="empty"><strong>Odds feed not connected yet</strong>${safe(e.message)}<br><br>Set ODDS_API_KEY in your hosting environment, then reload.</div>`}
-}
-function renderEvents(){
- const query=$("search").value.trim().toLowerCase();
- const filtered=allEvents.filter(e=>[e.homeTeam,e.awayTeam,e.sportTitle,e.sportKey].join(" ").toLowerCase().includes(query));
- $("resultCount").textContent=`${filtered.length} games · ${filtered.reduce((n,e)=>n+e.bookmakers.length,0)} bookmaker boards`;
- if(!filtered.length){$("content").innerHTML='<div class="empty"><strong>No matching games</strong>Try another team, league, sport or region.</div>';return}
- $("content").innerHTML='<div class="cards">'+filtered.map(eventCard).join("")+'</div>';
-}
-function eventCard(e){
- const market=$("market").value;
- const bookRows=e.bookmakers.map(b=>{
-   const m=b.markets.find(x=>x.key===market);if(!m)return "";
-   const outcomes=m.outcomes;
-   return `<div class="book-row"><div class="book-name" title="${safe(b.title)}">${safe(b.title)}</div>${[0,1,2].map(i=>{
-     const o=outcomes[i];if(!o)return '<div class="price muted">—</div>';
-     return `<div class="price" data-price="${o.price}">${priceText(o)}${movementTag(o)}</div>`;
-   }).join("")}</div>`;
- }).filter(Boolean).join("");
- const outcomeLabels=market==="h2h"?[e.homeTeam,"Draw",e.awayTeam]:market==="spreads"?["Home","Away"]:["Over","Under"];
- return `<article class="event"><div class="event-top"><span class="sport-pill">${safe(e.sportTitle)}</span><span>${fmtDate(e.commenceTime)}</span></div><div class="teams">${safe(e.awayTeam)} <span class="muted">vs</span> ${safe(e.homeTeam)}</div><div class="event-time">${e.bookmakers.length} bookmakers · ${safe(marketNames[market])}</div><div class="market-title">Bookmaker / ${outcomeLabels.map(safe).join(" · ")}</div><div class="books">${bookRows||'<span class="muted small">No prices available for this market.</span>'}</div></article>`;
-}
-async function loadOdds(){
- const sport=$("sport").value;if(!sport){$("content").innerHTML='<div class="empty">Choose a sport first.</div>';return}
- $("load").disabled=true;$("load").innerHTML='<span class="spinner"></span> Loading';
- $("content").innerHTML='<div class="empty"><span class="spinner"></span><br><br>Fetching current bookmaker prices…</div>';
- try{
-  const data=await api(`/api/odds?sport=${encodeURIComponent(sport)}&regions=${encodeURIComponent($("region").value)}&markets=${encodeURIComponent($("market").value)}`);
-  allEvents=data.events||[];
-  if(data.quota.remaining!==null&&data.quota.remaining!==undefined){$("quota").textContent=data.quota.remaining;$("quotaSub").textContent="credits remaining · provider response"}
-  else $("quota").textContent="—";
-  $("viewTitle").textContent="Upcoming & live markets";renderEvents();
- }catch(e){$("content").innerHTML=`<div class="empty"><strong>Could not load odds</strong>${safe(e.message)}</div>`}
- finally{$("load").disabled=false;$("load").textContent="Load odds ↗"}
-}
-async function loadMovement(){
- $("viewTitle").textContent="Recent odds movement";$("resultCount").textContent="Captured price changes";
- try{
-  const data=await api("/api/movement?limit=150");const rows=data.movements||[];
-  if(!rows.length){$("content").innerHTML='<div class="empty"><strong>No movement history yet</strong>Load odds, wait for prices to change, then refresh again. Movement is calculated from snapshots saved by this site.</div>';return}
-  $("content").innerHTML='<div class="movement-list">'+rows.map(r=>{
-   const delta=Number(r.price)-Number(r.previous_price);
-   const direction=delta>0?"up":"down";
-   return `<div class="movement-row"><div><b>${safe(r.event_name)}</b><div class="muted small">${safe(r.sport_key)}</div></div><div>${safe(r.bookmaker)}<div class="muted small">${safe(r.market)} · ${safe(r.outcome)}</div></div><div><b>${Number(r.previous_price).toFixed(2)} → ${Number(r.price).toFixed(2)}</b></div><div class="${direction}"><b>${delta>0?"▲":"▼"} ${Math.abs(delta).toFixed(2)}</b><div class="muted small">${fmtDate(r.captured_at)}</div></div></div>`
-  }).join("")+'</div>';
- }catch(e){$("content").innerHTML=`<div class="empty">${safe(e.message)}</div>`}
-}
-$("load").addEventListener("click",loadOdds);
-$("search").addEventListener("input",()=>{if(currentView==="odds")renderEvents()});
-$("market").addEventListener("change",()=>{if(allEvents.length)renderEvents()});
-$("sport").addEventListener("change",()=>{allEvents=[];$("resultCount").textContent="Press Load odds to fetch this sport"});
-document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{
- document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===tab));
- currentView=tab.dataset.view;
- if(currentView==="movement")loadMovement();else{$("viewTitle").textContent="Upcoming & live markets";renderEvents()}
-}));
-$("year").textContent=new Date().getFullYear();
-loadSports();
+const $=id=>document.getElementById(id);let events=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date=s=>{try{return new Date(s).toLocaleString([],{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}catch{return s}};
+async function api(url){const r=await fetch(url);let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"Request failed");return d}
+async function init(){try{let s=await api("/api/sports");let html='<option value="">Choose sport</option>'+s.map(x=>`<option value="${esc(x.key)}">${esc(x.title)}</option>`).join("");$("sport").innerHTML=html;$("psport").innerHTML=html;let preferred=s.find(x=>x.key.includes("soccer_epl"))||s.find(x=>x.key.startsWith("soccer_"))||s[0];if(preferred){$("sport").value=preferred.key;$("psport").value=preferred.key}}catch(e){$("oddsContent").innerHTML=`<b>Sports feed unavailable</b>${esc(e.message)}. Check ODDS_API_KEY in Render.`}}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{let p=b.dataset.page==="predictions";$("oddsPage").hidden=p;$("predPage").hidden=!p;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));$("heroTitle").textContent=p?"Smarter match insights.":"Every price. One board."; $("heroText").textContent=p?"Explore market-implied probabilities and external prediction platforms.":"Compare bookmaker prices and explore match probability analysis."});
+function listOutcomes(e,m){return(e.bookmakers||[]).flatMap(b=>{let x=(b.markets||[]).find(z=>z.key===m);return x?(x.outcomes||[]).map(o=>({book:b.title,name:o.name,price:+o.price})).filter(o=>o.price>1):[]})}
+function renderOdds(){let q=$("search").value.toLowerCase(),m=$("market").value,arr=events.filter(e=>(e.homeTeam+" "+e.awayTeam+" "+e.sportTitle).toLowerCase().includes(q));$("count").textContent=arr.length+" fixtures";if(!arr.length){$("oddsContent").innerHTML='<div class="empty"><b>No fixtures found</b>Try another search or sport.</div>';return}$("oddsContent").innerHTML='<div class="cards">'+arr.map(e=>`<article class="card"><div class="top"><span class="pill">${esc(e.sportTitle)}</span><span>${date(e.commenceTime)}</span></div><div class="teams">${esc(e.awayTeam)} vs ${esc(e.homeTeam)}</div><div class="muted small">${e.bookmakers.length} bookmakers · ${esc(m)}</div><div class="bookrow"><span class="muted small">Bookmaker</span><span class="muted small">1</span><span class="muted small">2</span><span class="muted small">3</span></div>${e.bookmakers.map(b=>{let x=(b.markets||[]).find(z=>z.key===m);return x?`<div class="bookrow"><span class="small">${esc(b.title)}</span>${[0,1,2].map(i=>`<span class="price">${x.outcomes[i]?Number(x.outcomes[i].price).toFixed(2):"—"}</span>`).join("")}</div>`:""}).join("")}</article>`).join("")+'</div>'}
+function renderPred(){let q=$("psearch").value.toLowerCase(),m=$("pmarket").value,arr=events.filter(e=>(e.homeTeam+" "+e.awayTeam+" "+e.sportTitle).toLowerCase().includes(q));$("pcount").textContent=arr.length+" fixtures analysed";if(!arr.length){$("predContent").innerHTML='<div class="empty"><b>No fixtures found</b>Try a different search or sport.</div>';return}$("predContent").innerHTML='<div class="cards">'+arr.map(e=>{let map=new Map;listOutcomes(e,m).forEach(o=>{if(!map.has(o.name))map.set(o.name,[]);map.get(o.name).push(1/o.price)});let ps=[...map].map(([name,v])=>({name,p:v.reduce((a,b)=>a+b,0)/v.length}));let sum=ps.reduce((a,x)=>a+x.p,0);ps=ps.map(x=>({...x,p:x.p/sum})).sort((a,b)=>b.p-a.p);return `<article class="card"><div class="top"><span class="pill">${esc(e.sportTitle)}</span><span>${date(e.commenceTime)}</span></div><div class="teams">${esc(e.awayTeam)} vs ${esc(e.homeTeam)}</div><div class="muted small">${e.bookmakers.length} bookmakers sampled</div><div class="gridprob">${ps.slice(0,3).map(x=>`<div class="prob"><b>${(x.p*100).toFixed(1)}%</b><span>${esc(x.name)}</span></div>`).join("")}</div><span class="tag">Highest market probability: ${ps[0]?(ps[0].p*100).toFixed(1)+"%":"N/A"}</span><p class="muted small">Calculated from available bookmaker prices. Not a guaranteed prediction.</p></article>`}).join("")+'</div>'}
+async function fetchData(pred){let sport=$(pred?"psport":"sport").value;if(!sport){$(pred?"predContent":"oddsContent").textContent="Choose a sport first.";return}let btn=$(pred?"analyse":"load"),target=$(pred?"predContent":"oddsContent");btn.disabled=true;btn.textContent="Loading…";target.innerHTML='<div class="empty">Fetching fixtures and bookmaker prices…</div>';try{let region=$(pred?"pregion":"region").value,market=$(pred?"pmarket":"market").value,d=await api(`/api/odds?sport=${encodeURIComponent(sport)}&regions=${encodeURIComponent(region)}&markets=${encodeURIComponent(market)}`);events=d.events||[];if(pred)renderPred();else renderOdds()}catch(e){target.innerHTML=`<div class="empty"><b>Could not load data</b>${esc(e.message)}</div>`}finally{btn.disabled=false;btn.textContent=pred?"Analyse matches ↗":"Load odds ↗"}}
+$("load").onclick=()=>fetchData(false);$("analyse").onclick=()=>fetchData(true);$("search").oninput=renderOdds;$("psearch").oninput=renderPred;$("market").onchange=()=>events.length&&renderOdds();$("pmarket").onchange=()=>events.length&&renderPred();init();
 </script></body></html>
-  
